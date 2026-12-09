@@ -81,10 +81,13 @@ function gameLoop(time = 0) {
       moveDown();
       dropCounter = 0;
     }
+
+    draw();
   }
 
-  draw();
-  requestAnimationFrame(gameLoop);
+  if (!gameOver && !isPaused) {
+    requestAnimationFrame(gameLoop);
+  }
 }
 
 // Draw everything
@@ -346,6 +349,11 @@ function handleKeyPress(e) {
 function togglePause() {
   isPaused = !isPaused;
   document.getElementById("status").textContent = isPaused ? "Paused" : "Playing...";
+
+  if (!isPaused && !gameOver) {
+    lastTime = 0;
+    requestAnimationFrame(gameLoop);
+  }
 }
 
 // End game
